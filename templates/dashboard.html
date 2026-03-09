@@ -1,0 +1,57 @@
+<head>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<h2>Sales & Product Todo Dashboard</h2>
+
+{% include 'add_task.html' %}
+
+<h3>📊 Task Analytics</h3> 
+<div style="display:flex; gap:20px; margin-bottom:20px;"> 
+  <div style="padding:10px; background:#e3f2fd;"> Total Tasks: {{ total_tasks }} </div> <div style="padding:10px; background:#d4edda;"> Completed: {{ completed_tasks }} </div> <div style="padding:10px; background:#fff3cd;"> Pending: {{ pending_tasks }} </div> <div style="padding:10px; background:#f8d7da;"> Overdue: {{ overdue_tasks }} </div> </div>
+
+<table border="1">
+<tr>
+  <th>Title</th>
+  <th>Type</th>
+  <th>Priority (AI)</th>
+  <th>Status</th>
+  <th>Due Date</th>
+  <th>Actions</th>
+</tr>
+
+{% for task in tasks %}
+<tr>
+  <td>{{ task.title }}</td>
+  <td>{{ task.task_type }}</td>
+  <td>{{ task.priority }}</td>
+  <td>{{ task.status }}</td>
+  <td>{{ task.due_date }}</td>
+  <td>
+    <a href="/complete/{{ task.id }}">
+        <button>Complete</button>
+    </a>
+
+    <a href="/delete/{{ task.id }}">
+        <button style="background-color:red; color:white;">
+            Delete
+        </button>
+    </a>
+</td>
+</tr>
+{% endfor %}
+
+<h3>🔎 Filter Tasks</h3>
+
+<a href="/">
+    <button>All</button>
+</a>
+
+<a href="/?status=Completed">
+    <button>Completed</button>
+</a>
+
+<a href="/?status=Pending">
+    <button>Pending</button>
+</a>
+</table>
